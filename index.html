@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Profesional | Gandhi Bayu Prasetyo</title>
+    <!-- Menghubungkan ke file CSS kamu -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Mengambil font icon untuk logo WhatsApp mengambang -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Elemen Latar Belakang Air Mengalir Sinematik -->
+    <div class="animated-bg-wrapper">
+        <div class="water-container">
+            <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+            viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+                <defs>
+                    <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z" />
+                </defs>
+                <g class="parallax">
+                    <!-- Gelombang 1 (Paling Belakang - Lambat) -->
+                    <use xlink:href="#gentle-wave" x="48" y="0" fill="rgba(229, 234, 245, 0.4)" />
+                    <!-- Gelombang 2 -->
+                    <use xlink:href="#gentle-wave" x="48" y="3" fill="rgba(240, 230, 245, 0.5)" />
+                    <!-- Gelombang 3 -->
+                    <use xlink:href="#gentle-wave" x="48" y="5" fill="rgba(232, 244, 248, 0.6)" />
+                    <!-- Gelombang 4 (Paling Depan - Lebih Cepat) -->
+                    <use xlink:href="#gentle-wave" x="48" y="7" fill="rgba(250, 250, 250, 0.9)" />
+                </g>
+            </svg>
+        </div>
+    </div>
+
+    <!-- TOMBOL WHATSAPP MENGAMBANG (FLOATING BUTTON) -->
+    <a href="https://api.whatsapp.com/send?phone=6285782010901&text=Halo%20Gandhi,%20saya%20tertarik%20untuk%20bekerja%20sama%20dengan%20Anda." 
+       target="_blank" 
+       class="floating-whatsapp-btn" 
+       title="Hubungi via WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- HERO SECTION -->
+    <header class="hero-section">
+        <div class="hero-container">
+            <div class="status-badge">
+                <span class="pulse-dot"></span> Available for Projects & Freelance
+            </div>
+
+            <h1 class="gradient-name">Gandhi Bayu Prasetyo</h1>
+            <h2 class="hero-subtitle">Visual Storyteller & Frontend Developer</h2>
+            
+           <p class="hero-description">
+    Lulusan Komputer & Jaringan yang memadukan logika kode <strong>frontend web</strong> dengan estetika visual. Berpengalaman merancang platform web responsif serta memproduksi video sinematik (short & long-form)—baik sebagai editor personal maupun kreator iklan komersial untuk <strong>brand</strong> dan perusahaan.
+</p>
+            <div class="hero-actions">
+                <a href="#kontak" class="btn-primary">✉️ Get In Touch</a>
+                <!-- Link Download CV Format PDF Asli -->
+                <a href="cv.pdf" target="_blank" download="CV_Gandhi_Bayu_Prasetyo.pdf" class="btn-secondary">📥 Download CV</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="main-content">
+        <div class="content-container">
+            
+            <!-- SEKSI BIODATA DAN FOTO PROFIL -->
+            <section class="profile-section">
+                <div class="foto-frame-3x4">
+                   <img src="foto-profil.jpg" alt="Gandhi Bayu Prasetyo">
+                   <div class="frame-tag">CREATIVE TALENT</div>
+                </div>
+                <div class="profile-text">
+                   <h3>Tentang Saya</h3>
+                   <p>Saya percaya bahwa sebuah karya digital yang hebat lahir dari kombinasi fungsi yang optimal dan visual yang memikat. Sebagai lulusan SMK di bidang teknologi, saya memfokuskan diri pada ketelitian penulisan kode web serta kedalaman rasa dalam melakukan *editing* video. Lewat pengalaman praktis, kedisiplinan organisasi, dan partisipasi dalam kompetisi teknologi nasional, saya siap mengeksekusi ide-ide digital Anda menjadi karya nyata yang bernilai tinggi.</p>
+                   <div class="linkedin-box-wrapper">
+                       <a href="https://www.linkedin.com/in/gandhi-bayu-prasetyo-aa591b305" target="_blank" class="linkedin-card-link">
+                           <span>Hubungkan via <strong>LinkedIn Professional</strong></span>
+                           <span class="arrow">→</span>
+                       </a>
+                   </div>
+                </div>
+            </section>
+
+            <!-- FEATURED WORK SECTION (VIDEO & 6 KOLOM WEBSITE) -->
+            <section class="work-section">
+                <div class="section-header">
+                    <h2 class="section-title">Selected Works</h2>
+                    <p class="section-subtitle">Kurasi proyek pilihan yang menggabungkan presisi rekayasa web dan kekuatan narasi visual sinematik.</p>
+                </div>
+
+                <!-- Navigasi Filter Kategori (Murni Video & Web) -->
+                <div class="filter-tabs">
+                    <button class="tab-btn active" data-category="all">All Project</button>
+                    <button class="tab-btn" data-category="video">Video Edit</button>
+                    <button class="tab-btn" data-category="web">Web Development</button>
+                </div>
+
+                <!-- GRID GALERI PROYEK -->
+                <div class="work-grid" id="workGrid">
+                    
+                    <!-- Proyek 1: Video -->
+                    <div class="project-card" data-category="video">
+                        <div class="project-image">
+                            <img src="cinematic.png" alt="Video Editing Project">
+                            <span class="project-badge badge-video">Video Editing</span>
+                        </div>
+                        <div class="project-info">
+                            <h3>Cinematic Short</h3>
+                            <p>Eksplorasi teknik *dynamic cutting* dan *color grading* sinematik tinggi pada video pendek untuk memaksimalkan retensi penonton dan memperkuat impresi *brand* di media sosial.</p>
+                            <div class="project-meta">
+                                <span>👤 Videography Work</span>
+                                <span>📅 2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proyek 2: Video -->
+                    <div class="project-card" data-category="video">
+                        <div class="project-image">
+                            <img src="tiktok ss.png" alt="Long-form Video Project">
+                            <span class="project-badge badge-video">Video Editing</span>
+                        </div>
+                        <div class="project-info">
+                            <h3>Upload Videos on Tiktok</h3>
+                            <p>Memiliki keahlian dan pengalaman dalam merancang serta mengeksekusi seluruh siklus produksi video, mulai dari penyusunan alur cerita (storytelling) pada video dokumentasi berdurasi panjang hingga pembuatan konten pendek (short-form content) yang dinamis</p>
+                            <div class="project-meta">
+                                <span>👤 Content Creation</span>
+                                <span>📅 2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6 KOLOM PROYEK WEBSITE -->
+                    <!-- Proyek Web 1 -->
+                    <div class="project-card" data-category="web">
+                        <div class="project-image">
+                            <img src="web1.png" alt="Responsive Portfolio Website">
+                            <span class="project-badge badge-web">Website</span>
+                        </div>
+                        <div class="project-info">
+                            <h3>Professional Digital UMKM Website Developer</h3>
+                            <p>Solusi arsitektur website bisnis yang cepat, ringan, dan adaptif di semua jenis perangkat digital. Membantu UMKM bertransformasi ke ranah digital melalui media promosi online yang estetik, terstruktur, dan dioptimalkan untuk menarik lebih banyak calon pelanggan.</p>
+                            <div class="project-meta">
+                                <span>👤 Web Developer Solusi UMKM</span>
+                                <span>📅 2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proyek Web 2 -->
+                    <div class="project-card" data-category="web">
+                        <div class="project-image">
+                            <img src="web2 porto.png" alt="E-Commerce Landing Page">
+                            <span class="project-badge badge-web">Website</span>
+                        </div>
+                        <div class="project-info">
+                            <h3>Creative Personal Portfolio Website</h3>
+                            <p>embuatan platform website portofolio digital pribadi yang interaktif untuk memamerkan hasil karya seni visual, editing video, dan proyek pengembangan web. Dirancang dengan antarmuka modern dan responsif guna membangun personal branding yang kuat di dunia industri kreatif.</p>
+                            <div class="project-meta">
+                                <span>👤 UI/UX & JS Logic</span>
+                                <span>📅 2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proyek Web 3 -->
+                    <div class="project-card" data-category="web">
+                        <div class="project-image">
+                            <img src="web3.png" alt="Animated Corporate Site">
+                            <span class="project-badge badge-web">Website</span>
+                        </div>
+                        <div class="project-info">
+                            <h3>Interactive Tribute & Discography Page </h3>
+                            <p>Pengembangan website satu halaman (single-page website) sebagai media informasi dan apresiasi karya seni musik secara digital. Mengutamakan keselarasan elemen visual, pengelompokan konten yang dinamis, serta optimasi performa halaman agar ringan saat diakses melalui berbagai perangkat.</p>
+                            <div class="project-meta">
+                                <span>👤 Web Interface</span>
+                                <span>📅 2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Proyek Web 4 -->
+                    <!-- <div class="project-card" data-category="web">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=600" alt="Mobile-First Burger Menu">
+                            <span class="project-badge badge-web">Website</span>
+                        </div>
+                        <div class="project-info">
+                            <h3>Mobile-First Navigation Optimization</h3>
+                            <p>Penerapan logika JavaScript murni untuk sistem penjelajahan layar sentuh, meminimalisir hambatan struktural tata letak (*layout shifts*) demi kenyamanan pengguna ponsel.</p>
+                            <div class="project-meta">
+                                <span>👤 JavaScript Core</span>
+                                <span>📅 2026</span>
+                            </div>
+                        </div>
+                    </div> -->
+
+                    <!-- Proyek Web 5 -->
+                    <!-- <div class="project-card" data-category="web">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=600" alt="Gaming Dashboard Tech">
+                            <span class="project-badge badge-web">Website</span>
+                        </div>
+                        <div class="project-info">
+                            <h3>Esports Hub & Interactive Dashboard UI</h3>
+                            <p>Pengembangan antarmuka visual kompleks bertema modern futuristik, memanfaatkan manipulasi DOM tingkat lanjut untuk fitur pergeseran skema warna (*Dark Mode Themes*).</p>
+                            <div class="project-meta">
+                                <span>👤 Dashboard UI</span>
+                                <span>📅 2026</span>
+                            </div>
+                        </div>
+                    </div> -->
+
+                    <!-- Proyek Web 6 -->
+                    <!-- <div class="project-card" data-category="web">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1618477388954-7852f32655ec?auto=format&fit=crop&q=80&w=600" alt="Web Performance Tuning">
+                            <span class="project-badge badge-web">Website</span>
+                        </div>
+                        <div class="project-info">
+                            <h3>Web Architecture Tuning & SEO Strategy</h3>
+                            <p>Optimalisasi aset digital secara menyeluruh melalui kompresi cerdas, penyusunan arsitektur metadata penelusuran, guna meraih skor performa tertinggi pada mesin pencari.</p>
+                            <div class="project-meta">
+                                <span>👤 Web Optimization</span>
+                                <span>📅 2026</span>
+                            </div>
+                        </div>
+                    </div> -->
+
+                </div>
+            </section>
+
+            <!-- SEKSI KONTAK INTERAKTIF -->
+            <section class="contact-section" id="kontak">
+                <div class="contact-card">
+                    <h3>Let's Create Something Extraordinary</h3>
+                    <p>Punya konsep visual menarik atau butuh sistem web interaktif? Mari berkolaborasi untuk mentransformasikan ide hebat Anda menjadi mahakarya digital komersial.</p>
+                    
+                    <form id="portfolioContactForm" action="https://formspree.io/f/xlgklwnl" method="POST">
+                        <div class="form-row">
+                            <input type="text" id="senderName" name="name" placeholder="Nama Lengkap Anda" required>
+                            <input type="email" id="senderEmail" name="email" placeholder="Alamat Email Anda" required>
+                        </div>
+                        <textarea id="senderMessage" name="message" rows="4" placeholder="Tulis rincian penawaran proyek atau pertanyaan Anda di sini..." required></textarea>
+                        
+                        <div class="form-buttons">
+                            <button type="button" id="whatsappSubmitBtn" class="btn-whatsapp">Kirim ke WhatsApp 💬</button>
+                            <button type="submit" class="btn-email-submit">Kirim Surel Resmi ✉️</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <p>© 2026 Gandhi Bayu Prasetyo. All Rights Reserved.</p>
+    </footer>
+
+    <!-- LOGIKA JAVASCRIPT UNTUK FILTER, WA MENGAMBANG, & EMAIL -->
+    <script src="script.js"></script>
+</body>
+</html>

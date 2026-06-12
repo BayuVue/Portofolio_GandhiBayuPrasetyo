@@ -1,0 +1,718 @@
+/* ==========================================================================
+   1. RESET & SETUP FONTS (Sesuai Karakter Clean & Modern)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Background Putih Elegan dengan Efek Gradasi Lembut (Mesh Gradient Latar Belakang) */
+/* ==========================================
+   EFEK LATAR BELAKANG ESTETIK BERGERAK (RESPONSIVE)
+   ========================================== */
+
+/* Pastikan elemen body transparan agar background di bawahnya terlihat */
+/* ==========================================
+   EFEK BACKGROUND AIR MENGALIR (RESPONSIVE)
+   ========================================== */
+
+/* ==========================================
+   EFEK BACKGROUND AIR MENGALIR (SOFT BLUE VIBE)
+   ========================================== */
+
+body {
+    position: relative;
+    background-color: #ffffff;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Wadah utama background */
+.animated-bg-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    /* Gradasi dari putih bersih ke area air di bawah */
+    background: linear-gradient(to bottom, #ffffff 60%, #f0f4f8 100%);
+}
+
+/* Menempatkan posisi air di bagian bawah layar */
+.water-container {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 18vh; /* Tinggi air dibuat sedikit lebih proporsional */
+    min-height: 110px;
+    max-height: 160px;
+}
+
+/* Pengaturan grafik gelombang */
+.waves {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin-bottom: -7px; /* Menghilangkan celah kosong di bawah */
+}
+
+/* Logika pergerakan animasi air (Parallax Effect) */
+.parallax > use {
+    animation: move-wave 25s cubic-bezier(.55, .5, .45, .5) infinite;
+}
+
+/* 🌊 WARNA BARU: KOMBINASI 4 LAYER BIRU SOFT SINEMATIK 🌊 */
+.parallax > use:nth-child(1) {
+    animation-delay: -2s;
+    animation-duration: 7s;
+    fill: rgba(207, 223, 243, 0.3); /* Biru muda sangat transparan */
+}
+.parallax > use:nth-child(2) {
+    animation-delay: -3s;
+    animation-duration: 10s;
+    fill: rgba(187, 210, 239, 0.4); /* Biru soft medium transparan */
+}
+.parallax > use:nth-child(3) {
+    animation-delay: -4s;
+    animation-duration: 13s;
+    fill: rgba(164, 193, 230, 0.5); /* Biru soft penyeimbang */
+}
+.parallax > use:nth-child(4) {
+    animation-delay: -5s;
+    animation-duration: 20s;
+    fill: rgba(222, 235, 251, 0.8); /* Lapisan depan yang menyatukan efek air */
+}
+
+/* Keyframes untuk menggeser ombak air secara horizontal */
+@keyframes move-wave {
+    0% {
+        transform: translate3d(-90px, 0, 0);
+    }
+    100% {
+        transform: translate3d(85px, 0, 0);
+    }
+}
+
+/* Sinkronisasi responsif untuk layar HP agar gerakan air tidak terlalu rapat */
+@media (max-width: 768px) {
+    .water-container {
+        height: 70px;
+        min-height: 70px;
+    }
+    .parallax > use {
+        animation-duration: 12s; /* Pergerakan tetap tenang di HP */
+    }
+}
+/* ==========================================================================
+   2. HERO SECTION (Persis Seperti image_d6057a.png)
+   ========================================================================== */
+.hero-section {
+    padding: 100px 20px 60px 20px;
+    text-align: center;
+    position: relative;
+    background: transparent;
+}
+
+.hero-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Badge Status Oval "Available for projects" */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    margin-bottom: 30px;
+}
+
+/* Animasi Titik Hijau Berkedip */
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #10b981;
+    border-radius: 50%;
+    position: relative;
+}
+
+.pulse-dot::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: #10b981;
+    border-radius: 50%;
+    animation: kepingPulsasi 2s infinite ease-in-out;
+}
+
+@keyframes kepingPulsasi {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(3); opacity: 0; }
+}
+
+/* Gradasi Teks Judul Oranye-Hijau-Biru (Alex Morgan Style) */
+.gradient-name {
+    font-size: 56px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #ea580c 20%, #10b981 50%, #2563eb 80%);
+    -webkit-background-clip: text;
+    background-clip: text;         /* Tambahkan ini juga di atas ya */
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 24px;
+}
+
+.hero-description {
+    font-size: 1rem;            /* Ukuran font yang pas untuk teks deskripsi */
+    line-height: 1.6;           /* MEMBERI JARAK ANTAR BARIS BIAR GA DEMPETAN */
+    color: #555555;             /* Warna teks abu-abu gelap agar lebih estetik & soft */
+    max-width: 700px;           /* MEMBATASI LEBAR DI LAYAR MONITOR PC AGAR GA MELAR */
+    margin: 20px auto;          /* Memberi jarak atas-bawah dan otomatis di tengah (center) */
+    padding: 0 15px;            /* Jarak aman di sisi kiri-kanan saat dibuka di HP/Device kecil */
+    text-align: center;         /* Menjaga teks tetap rata tengah */
+}
+
+/* Mengatur ketebalan teks yang diberi tag strong */
+.hero-description strong {
+    font-weight: 600;
+    color: #111111;             /* Sedikit lebih gelap untuk penekanan kata kunci */
+}
+
+/* Pembungkus Tombol Aksi */
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Tombol Oranye (Get In Touch) */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ea580c;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 14px 28px;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(234, 88, 12, 0.25);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:hover {
+    background: #d946ef; /* Transisi warna estetik */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(217, 70, 239, 0.35);
+}
+
+/* Tombol Transparan Border Hijau (Download CV) */
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    color: #10b981;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 14px 28px;
+    border-radius: 12px;
+    border: 2px solid #10b981;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-secondary:hover {
+    background: rgba(16, 185, 129, 0.04);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.1);
+}
+
+/* ==========================================================================
+   3. LAYOUT WRAPPER UTAMA & PROFIL SAYA (3x4 PAS FOTO)
+   ========================================================================== */
+.main-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.content-container {
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+}
+
+/* Struktur Kotak Profil */
+.profile-section {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 48px;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(241, 245, 249, 0.8);
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.01);
+}
+
+/* Bingkai Foto Proporsi Formal 3:4 */
+.foto-frame-3x4 {
+    width: 220px;
+    height: 293px; 
+    margin: 0 auto;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+    border: 4px solid #ffffff;
+    background: #f1f5f9;
+}
+
+.foto-frame-3x4 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.frame-tag {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(15, 23, 42, 0.8);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 30px;
+    letter-spacing: 0.5px;
+}
+
+.profile-text h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 12px;
+}
+
+.profile-text p {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+/* Kotak Link Menuju LinkedIn Professional */
+.linkedin-box-wrapper {
+    margin-top: 12px;
+}
+
+.linkedin-card-link {
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 400px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 16px 20px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: #334155;
+    font-size: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.01);
+    transition: all 0.2s ease;
+}
+
+.linkedin-card-link:hover {
+    border-color: #2563eb;
+    transform: translateX(5px);
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.08);
+}
+
+.linkedin-card-link .arrow {
+    font-weight: bold;
+    color: #2563eb;
+}
+
+/* ==========================================================================
+   4. FEATURED WORK & GALERI (Persis Seperti image_d60559.jpg)
+   ========================================================================== */
+.section-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Teks Gradasi "Featured Work" */
+.section-title {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(to right, #ea580c, #10b981);
+    -webkit-background-clip: text; /* Untuk browser berbasis Webkit seperti Chrome/Safari */
+    background-clip: text;         /* Properti Standar (Ini yang bikin warning VS Code hilang!) */
+    -webkit-text-fill-color: transparent;
+    color: transparent;            /* Fallback jika gradasi tidak didukung */
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    font-size: 15px;
+    color: #64748b;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.5;
+}
+
+/* Bar Filter Tab Kategori (Pill Buttons) */
+.filter-tabs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 45px;
+}
+
+.tab-btn {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 10px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tab-btn:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+/* Tombol Aktif Kategori */
+.tab-btn.active {
+    background: #10b981;
+    color: #ffffff;
+    border-color: #10b981;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+}
+
+/* Grid Susunan Kartu */
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+/* Struktur Desain Kartu Projek */
+.project-card {
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.015);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.05);
+}
+
+/* === KARTU UTAMA (Tambahkan bagian ini) === */
+.project-card {
+    background: #ffffff;
+    border-radius: 12px; /* sesuaikan dengan style kamu */
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    
+    /* Kunci 1: Bikin kartu jadi flex vertikal agar tingginya sama rata */
+    display: flex;
+    flex-direction: column;
+    height: 100%; 
+}
+
+/* Kontainer Gambar Projek (Tetap sesuai punyamu) */
+.project-image {
+    width: 100%;
+    height: 210px;
+    position: relative;
+    background: #f1f5f9;
+    overflow: hidden;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.04);
+}
+
+/* Label Tag Pojok Kanan Gambar (Tetap sesuai punyamu) */
+.project-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 30px;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.badge-video { background: #ec4899; }
+.badge-hardware { background: #f59e0b; }
+.badge-web { background: #6366f1; }
+
+/* Detail Deskripsi Projek (UBAH DI SINI) */
+.project-info {
+    padding: 24px;
+    
+    /* Kunci 2: Paksa area info mengisi sisa ruang dan dorong meta ke bawah */
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.project-info h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.project-info p {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    text-align: left; /* Biar teks gak renggang aneh */
+}
+
+/* === BAGIAN BARU (Tambahkan ini untuk icon orang & tanggal) === */
+.project-meta {
+    margin-top: auto; /* Kunci 3: Magnet otomatis agar nempel di dasar kartu */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid #f1f5f9; /* Garis pembatas tipis biar estetik */
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* Bagian Meta Bawah Kartu */
+.project-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #94a3b8;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 16px;
+}
+
+/* ==========================================================================
+   5. CONTACT CARD SECTION & FORM INPUT
+   ========================================================================== */
+.contact-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 48px 36px;
+    border-radius: 24px;
+    max-width: 800px;
+    margin: 0 auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.01);
+}
+
+.contact-card h3 {
+    font-size: 26px;
+    font-weight: 700;
+    text-align: center;
+    color: #0f172a;
+    margin-bottom: 10px;
+}
+
+.contact-card p {
+    font-size: 14px;
+    color: #64748b;
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+/* Form Baris Ganda (Nama & Email Sejajar) */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.contact-card input, .contact-card textarea {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    outline: none;
+    font-size: 14px;
+    background: #f8fafc;
+    color: #1e293b;
+    transition: all 0.2s ease;
+}
+
+.contact-card input:focus, .contact-card textarea:focus {
+    border-color: #10b981;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+}
+
+/* Tombol Kirim WhatsApp & Email */
+.form-buttons {
+    display: flex;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.btn-whatsapp, .btn-email-submit {
+    flex: 1;
+    padding: 16px;
+    border-radius: 12px;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: opacity 0.2s ease, transform 0.1s ease;
+}
+
+.btn-whatsapp {
+    background: #22c55e;
+    color: #ffffff;
+}
+
+.btn-email-submit {
+    background: #0f172a;
+    color: #ffffff;
+}
+
+.btn-whatsapp:hover, .btn-email-submit:hover {
+    opacity: 0.95;
+}
+
+.btn-whatsapp:active, .btn-email-submit:active {
+    transform: scale(0.99);
+}
+
+/* ==========================================================================
+   6. FOOTER SUTRA
+   ========================================================================== */
+.main-footer {
+    text-align: center;
+    padding: 50px 20px;
+    font-size: 13px;
+    color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+    margin-top: 80px;
+}
+
+/* ==========================================================================
+   7. OUTBOUND RESPONSIVITAS SMARTPHONE (MOBILE FRIENDLY)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .hero-section { padding-top: 60px; }
+    .gradient-name { font-size: 38px; }
+    .hero-subtitle { font-size: 20px; }
+    .hero-actions { flex-direction: column; width: 100%; max-width: 300px; margin: 0 auto; }
+    .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+    
+    .profile-section { grid-template-columns: 1fr; gap: 30px; padding: 30px 20px; text-align: center; }
+    .linkedin-card-link { max-width: 100%; }
+    
+    .section-title { font-size: 32px; }
+    .work-grid { grid-template-columns: 1fr; gap: 20px; }
+    
+    .contact-card { padding: 30px 20px; }
+    .form-row { grid-template-columns: 1fr; gap: 16px; }
+    .form-buttons { flex-direction: column; }
+    .btn-whatsapp, .btn-email-submit { width: 100%; }
+}
+
+/* ==========================================================================
+   8. STYLE BUTTON WHATSAPP MENGAMBANG (FLOATING Action Button)
+   ========================================================================== */
+.floating-whatsapp-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: #22c55e;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    box-shadow: 0 4px 16px rgba(34, 197, 94, 0.4);
+    z-index: 9999;
+    text-decoration: none;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.floating-whatsapp-btn:hover {
+    background-color: #16a34a;
+    transform: scale(1.1) rotate(10deg);
+}
+
+/* Responsivitas untuk Smartphone agar tidak menutupi konten utama */
+@media (max-width: 768px) {
+    .floating-whatsapp-btn {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+    }
+}
